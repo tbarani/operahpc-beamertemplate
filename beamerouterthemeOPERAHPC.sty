@@ -64,18 +64,14 @@
 \defbeamertemplate*{footline}{OPERAHPC}{%
   \begin{tikzpicture}
     \useasboundingbox (0,0) rectangle (\paperwidth,\footlineheight);
-    
-    % Draw operablue background rectangle
     \fill[operablue] (0,0) rectangle (\paperwidth,2\footlineheight);
-    
-    % Left side: subtitle text
-    \node[anchor=west,text=white] at (0.5\paperwidth,\footlineheight)
+    \node[anchor=west,text=white] at (0.03\paperwidth,\footlineheight)
+      {\usebeamerfont{author in head/foot}\insertsubtitle};
+    \node[anchor=center,text=white] at (0.5\paperwidth,\footlineheight)
       {\usebeamerfont{author in head/foot}\insertdate};
-    
-    % Right side: page number
     \node[anchor=east,text=white] at (0.98\paperwidth,\footlineheight)
       {\usebeamerfont{author in head/foot}\insertframenumber};
-  \end{tikzpicture}
+  \end{tikzpicture}%
 }
 
 \mode<all>

@@ -162,22 +162,25 @@
 }
 
 \defbeamertemplate*{title page}{OPERAHPC-OPERA}[1][]{
-  \vskip0.20\paperheight%
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.50\paperheight,
-    sep=20pt,center,#1]{title page header}
-    \vfill
-    {\usebeamerfont{title}\inserttitle\par}
-    \vskip0.08\paperheight
-    {\usebeamercolor[fg]{title}\usebeamerfont{author}\insertauthor\par}
-    \vskip0.01\paperheight%
-    {\usebeamercolor[fg]{title}\usebeamerfont{eufunding}\insertinstitute\par}
-    \vskip0.03\paperheight%
-    {\usebeamercolor[fg]{title}\usebeamerfont{date}\raggedright\hspace{0.03\paperwidth}\insertdate\par}
-    
-    %{\usebeamercolor[fg]{title}\usebeamerfont{eufunding}\insertinstitute}
-    %\vskip0.18\paperheight
-    \vfill
-  \end{beamercolorbox}
+  % Center the full panel, including the depth of the multiline text.
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt,outer sep=0pt] at (current page.center) {%
+      \begin{beamercolorbox}[wd=\paperwidth,sep=8pt,center,#1]{title page header}
+        {\usebeamerfont{title}\inserttitle\par}
+        \ifx\insertsubtitle\@empty\else
+          \vskip0.025\paperheight
+          {\usebeamercolor[fg]{title}\usebeamerfont{author}\itshape\insertsubtitle\par}
+        \fi
+        \vskip0.03\paperheight
+        {\usebeamercolor[fg]{title}\usebeamerfont{author}\insertauthor\par}
+        \vskip0.01\paperheight
+        {\usebeamercolor[fg]{title}\usebeamerfont{eufunding}\insertinstitute\par}
+        \vskip0.02\paperheight
+        {\usebeamercolor[fg]{title}\usebeamerfont{date}\raggedright
+          \hspace{0.03\paperwidth}\insertdate\par}
+      \end{beamercolorbox}%
+    };
+  \end{tikzpicture}%
 }
 
 
